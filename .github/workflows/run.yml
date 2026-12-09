@@ -1,6 +1,6 @@
 on:
   schedule:
-    - cron: '5 11 * * 3'  # 11:05 UTC, Weekly on a Wednesday
+    - cron: '15 11 * * 3'  # 11:05 UTC, Weekly on a Wednesday
   workflow_dispatch:
 
 jobs:
