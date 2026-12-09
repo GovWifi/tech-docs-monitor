@@ -1,6 +1,7 @@
 on:
   schedule:
-    - cron: '5 12 * * 3'  # 12:05 UTC, Weekly on a Wednesday
+    #- cron: '5 12 * * 3'  # 12:05 UTC, Weekly on a Wednesday
+    - cron: '45 10 9 12 *'  # 11:00 UTC on Dec 9, 2026 (one-off test)
   workflow_dispatch:
 
 jobs:
@@ -16,6 +17,5 @@ jobs:
 
       - run: bundle exec rake notify:expired
         env:
-          #"{REALLY_POST_TO_SLACK: ${{ (github.event_name == 'schedule') && 1 || 0 }}}"
-          REALLY_POST_TO_SLACK: 1
+          REALLY_POST_TO_SLACK: ${{ (github.event_name == 'schedule') && 1 || 0 }}
           SLACK_TOKEN: ${{ secrets.SLACK_TOKEN }}
